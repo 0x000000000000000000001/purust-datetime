@@ -45,8 +45,8 @@ pub fn Data_DateTime_adjustImpl(
         - (hour as f64) * 3_600_000.0
         - (minute as f64) * 60_000.0
         - (second as f64) * 1_000.0) as i64;
-    let record = crate::Value::Record_day_hour_millisecond_minute_month_second_year(
-        PerceusPtr::new(Record_day_hour_millisecond_minute_month_second_year {
+    let record = Record_day_hour_millisecond_minute_month_second_year::into_value(
+        Record_day_hour_millisecond_minute_month_second_year {
             year: Some(crate::mk_int(date[0])),
             month: Some(crate::mk_int(date[1])),
             day: Some(crate::mk_int(date[2])),
@@ -54,7 +54,7 @@ pub fn Data_DateTime_adjustImpl(
             minute: Some(crate::mk_int(minute)),
             second: Some(crate::mk_int(second)),
             millisecond: Some(crate::mk_int(millisecond)),
-        }),
+        },
     );
     just(record)
 }
